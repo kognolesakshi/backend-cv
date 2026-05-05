@@ -8,4 +8,5 @@ import java.util.List;
 @Repository
 public interface VaccineRepository extends JpaRepository<Vaccine,Long> {
     List<Vaccine> findByHospitalId(Long hospitalId);
+    List<Vaccine> findByNameContainingIgnoreCase(String name);
 }

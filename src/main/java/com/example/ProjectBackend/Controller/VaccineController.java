@@ -40,6 +40,10 @@ public class VaccineController {
         vaccineService.deleteVaccine(id);
         return "Deleted Successfully";
     }
+    @GetMapping("/search/{name}")
+    public List<Vaccine> searchVaccine(@PathVariable String name) {
+        return vaccineService.searchByName(name);
+    }
 
 
 }

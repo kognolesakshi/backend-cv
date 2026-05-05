@@ -67,5 +67,8 @@ public class HospitalController {
     public String delete(@PathVariable Long id){
         return  service.delete(id);
     }
-
+    @GetMapping("/city/{cityId}")
+    public List<Hospital> getByCity(@PathVariable Long cityId) {
+        return hospitalRepo.findByCityId(cityId);
+    }
 }

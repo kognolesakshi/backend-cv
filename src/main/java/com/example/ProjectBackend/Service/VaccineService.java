@@ -24,11 +24,14 @@ public class VaccineService {
         Hospital hospital = hospitalRepository.findById(hospitalId)
                 .orElseThrow(() -> new RuntimeException("Hospital not found"));
 
-        if (vaccine.getCompany() != null && vaccine.getCompany().getId() != null) {
+        if (vaccine.getCompany() != null &&
+                vaccine.getCompany().getId() != null) {
+
             Company company = companyRepository.findById(vaccine.getCompany().getId())
                     .orElseThrow(() -> new RuntimeException("Company not found"));
 
             vaccine.setCompany(company);
+            vaccine.setCompanyName(company.getName());
         }
 
         vaccine.setHospital(hospital);
@@ -55,7 +58,19 @@ public class VaccineService {
         Vaccine vaccine = getVaccineById(id);
 
         vaccine.setName(updatedVaccine.getName());
-        vaccine.setCompany(updatedVaccine.getCompany());
+
+        if (updatedVaccine.getCompany() != null &&
+                updatedVaccine.getCompany().getId() != null) {
+
+            Company company = companyRepository
+                    .findById(updatedVaccine.getCompany().getId())
+                    .orElseThrow(() -> new RuntimeException("Company not found"));
+
+            vaccine.setCompany(company);
+
+            vaccine.setCompanyName(company.getName());
+        }
+
         vaccine.setMfgDate(updatedVaccine.getMfgDate());
         vaccine.setExpiryDate(updatedVaccine.getExpiryDate());
         vaccine.setWeekInfo(updatedVaccine.getWeekInfo());
@@ -63,7 +78,9 @@ public class VaccineService {
 
         return vaccineRepository.save(vaccine);
     }
-
+    public List<Vaccine> searchByName(String name) {
+        return vaccineRepository.findByNameContainingIgnoreCase(name);
+    }
 
     public void deleteVaccine(Long id) {
         vaccineRepository.deleteById(id);

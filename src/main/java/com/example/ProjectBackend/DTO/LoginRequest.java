@@ -20,5 +20,6 @@ public class LoginRequest {
         this.password = password;
     }
 
+    
     private String password;
 }

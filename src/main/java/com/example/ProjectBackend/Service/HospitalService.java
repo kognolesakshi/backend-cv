@@ -52,6 +52,7 @@ public class HospitalService {
 
             hospital.setAddress(hospital.getAddress());
             hospital.setContactNo(hospital.getContactNo());
+            hospital.setImage(h.getImage());
 
             if (hospital.getPassword() != null && !hospital.getPassword().isEmpty()) {
                 hospital.setPassword(hospital.getPassword());

@@ -99,4 +99,14 @@ public class Vaccine {
     public void setCompany(Company company) {
         this.company = company;
     }
+
+    private String companyName;
+
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
+    }
 }
